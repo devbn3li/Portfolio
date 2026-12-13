@@ -29,8 +29,6 @@ export default function WorkRail({ names, children }: { names: string[]; childre
       cards.forEach((card, i) => card.toggleAttribute('data-on', i === index));
       setAt(index);
     };
-    const sizes = new ResizeObserver(fit);
-    cards.forEach((card) => sizes.observe(card));
     // Which project the rail has been swiped to: the one whose left edge is
     // nearest, or the last one once the rail is at its end.
     const where = () => {
@@ -48,6 +46,14 @@ export default function WorkRail({ names, children }: { names: string[]; childre
       });
       return nearest;
     };
+    // When the layout changes (a phone turned, a window resized) the rail may
+    // have gone back to its start without a scroll: look again before fitting.
+    const sizes = new ResizeObserver(() => {
+      const index = where();
+      if (index !== current) mark(index);
+      fit();
+    });
+    cards.forEach((card) => sizes.observe(card));
     let frame = 0;
     let rest = 0;
     const onScroll = () => {
@@ -76,12 +82,16 @@ export default function WorkRail({ names, children }: { names: string[]; childre
     const el = rail.current;
     if (!el) return;
     const cards = [...el.children] as HTMLElement[];
-    el.scrollTo({ left: cards[index].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({
+      left: cards[index].offsetLeft - cards[0].offsetLeft,
+      behavior: still ? 'auto' : 'smooth',
+    });
   };
 
   return (
     <>
-      <div className="work-index mt-8 md:hidden">
+      <div role="group" aria-label="Projects" className="work-index mt-8 md:hidden">
         {names.map((name, i) => (
           <button
             key={name}

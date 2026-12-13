@@ -8,9 +8,9 @@ import { CONTACT, NAV } from './content';
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper">
-      <div className="wrap flex h-16 items-center justify-between gap-6">
+      <div className="wrap flex h-16 items-center justify-between gap-3 sm:gap-6">
         <Wordmark className="text-[22px] text-ink" />
-        <nav aria-label="Sections" className="flex items-center gap-4 text-[15px] md:gap-7">
+        <nav aria-label="Main" className="flex items-center gap-2 text-[15px] sm:gap-4 md:gap-7">
           {NAV.map((item) => (
             <a
               key={item.href}
@@ -22,7 +22,7 @@ export default function Header() {
           ))}
           <a
             href={`mailto:${CONTACT.email}`}
-            className="inline-flex h-10 items-center bg-ink px-4 font-semibold text-paper no-underline hover:bg-muted"
+            className="inline-flex h-10 shrink-0 items-center bg-ink px-4 font-semibold text-paper no-underline hover:bg-muted"
           >
             <Roll text="Email me" />
           </a>

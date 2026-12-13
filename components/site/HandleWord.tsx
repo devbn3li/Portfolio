@@ -79,20 +79,27 @@ export default function HandleWord({ parts }: { parts: readonly Part[] }) {
             onPointerEnter={(event) => {
               if (event.pointerType === 'mouse') setActive(i);
             }}
-            onClick={() => choose(i)}
           >
-            {item.part.startsWith('3') ? (
-              <>
-                {/* The 3, and over it the letter ع that it stands for. */}
-                <span className="handle-three">
-                  <span className="handle-digit">3</span>
-                  <Ain className="handle-ain" />
-                </span>
-                {item.part.slice(1)}
-              </>
-            ) : (
-              item.part
-            )}
+            {/* A button, so the part can be chosen from the keyboard too. */}
+            <button
+              type="button"
+              className="handle-button"
+              onClick={() => choose(i)}
+              onFocus={() => setActive(i)}
+            >
+              {item.part.startsWith('3') ? (
+                <>
+                  {/* The 3, and over it the letter ع that it stands for. */}
+                  <span className="handle-three">
+                    <span className="handle-digit">3</span>
+                    <Ain className="handle-ain" />
+                  </span>
+                  {item.part.slice(1)}
+                </>
+              ) : (
+                item.part
+              )}
+            </button>
           </dt>
           <dd className="handle-note m-0">
             {item.arabic && (

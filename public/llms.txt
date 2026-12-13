@@ -4,7 +4,7 @@
 
 Headline result: at SustainGRC he led the refactor of a 25+ system React portal and cut its initial load from over a minute to a few seconds.
 
-Mohamed is open for opportunities (full-stack roles and projects). The best way to reach him is email: muhammed.ali.hissein@gmail.com
+Mohamed is open for opportunities. The best way to reach him is email: muhammed.ali.hissein@gmail.com
 
 ## Site
 
@@ -15,7 +15,7 @@ Mohamed is open for opportunities (full-stack roles and projects). The best way 
 - Cancerify (https://www.cancerify.com), a platform for finding top cancer doctors, with a community around it. Mohamed built the frontend, the backend and the servers. Three parts: the website (Next.js, Directus, TanStack Query, Tailwind CSS, Vercel); the ad system (Next.js, Stripe, Anthropic API, Resend, cron jobs); and the community (Next.js, Directus, WebSockets, Zustand).
 - A doctor-booking site for a client, handed over before launch. Mohamed built it from scratch: the frontend (Next.js), the backend (Express, MongoDB) and the AWS setup, with HIPAA compliance in mind. Payments run on Stripe Connect: each doctor connects their own account, users pay the doctor they book, and the platform takes a percentage. It included integration work with athenahealth and eClinicalWorks, and Mailtrap for email.
 - TrailUp, a trip-booking product of his own, built and not released yet: the mobile app (React Native, Expo), the API (Node.js, Express, MongoDB) and the scheduled jobs that expire unpaid bookings and send trip reminders.
-- Around 30 live websites for the clients of Followback (https://followback.com), a design firm: mostly WordPress and some Next.js. He looks after all of them: he moved them from four servers onto one to cut the hosting cost, and makes changes on request (most of the sites rarely change). They include two gallery sites built frontend and backend (Next.js, Express, MongoDB) for MAXIM Hair Restoration and Aristocrat Plastic Surgery, hosted on DigitalOcean with Cloudflare on every site, and a WordPress redesign for Baker Health.
+- Around 30 live websites for the clients of Followback (https://followback.com), a design firm: mostly WordPress and some Next.js. He looks after all of them: he moved them from four servers onto one to cut the hosting cost, and makes changes on request (most of the sites rarely change). They include two gallery sites built frontend and backend (Next.js, Express, MongoDB) for MAXIM Hair Restoration and Aristocrat Plastic Surgery, and a WordPress redesign for Baker Health. All are hosted on DigitalOcean, with Cloudflare on every site.
 
 ## Experience
 
@@ -25,9 +25,9 @@ Mohamed is open for opportunities (full-stack roles and projects). The best way 
 
 ## Skills, by layer
 
-- Interface: web apps (React, Next.js, TypeScript, JavaScript); mobile apps (React Native, Expo, Expo Router, NativeWind); WordPress (around 30 live websites looked after, with changes on request); styling and components (Tailwind CSS, Radix UI, shadcn/ui); state and data (Redux, Zustand, TanStack Query); design systems; performance; large codebases
-- API: REST APIs (Node.js, Express); databases (MongoDB, Mongoose); sign-in (JWT sessions, hashed passwords, passkeys); payments (Stripe, and marketplace payments with Stripe Connect); real time (WebSockets); email and push (Resend, Mailtrap, Expo push notifications); healthcare integrations (athenahealth, eClinicalWorks); content backends (Directus); AI features (Anthropic and OpenAI APIs); input validation, rate limiting and security headers; whole products built end to end, including Cancerify's ad system
-- Pipeline: unit and integration tests (Jest, Supertest, Vitest); Docker images and EAS mobile builds; deploys (Azure, Vercel, Cloudflare Workers, CI/CD); servers (AWS, DigitalOcean, Cloudflare); migrations (around 30 websites moved from four servers onto one to cut the hosting cost); monitoring (Sentry); scheduled cron jobs; Git, GitHub, Linux
+- Interface: web apps (React, Next.js, TypeScript, JavaScript); mobile apps (React Native, Expo, Expo Router, NativeWind); WordPress (around 30 live websites); styling and components (Tailwind CSS, Radix UI, shadcn/ui); state and data (Redux, Zustand, TanStack Query); design systems; performance; large codebases
+- API: REST APIs (Node.js, Express); databases (MongoDB, Mongoose); sign-in (JWT, passkeys); payments (Stripe, Stripe Connect); real time (WebSockets); email and push (Resend, Mailtrap, Expo push); healthcare integrations (athenahealth, eClinicalWorks); content backends (Directus); AI features (Anthropic API, OpenAI API); input validation, rate limiting and security headers; whole products built end to end, including Cancerify's ad system
+- Pipeline: testing (Jest, Supertest, Vitest); builds (Docker, EAS Build); deploys (Azure, Vercel, Cloudflare Workers, CI/CD); servers (AWS, DigitalOcean, Cloudflare); migrations (around 30 websites, four servers onto one); monitoring (Sentry); scheduled cron jobs; Git, GitHub, Linux
 - Languages: JavaScript, TypeScript, Python, C
 
 ## Profiles

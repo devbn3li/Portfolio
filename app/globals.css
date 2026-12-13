@@ -36,14 +36,9 @@
     outline-color: rgb(var(--pale));
   }
 
-  /* A slab is full width, so its ring is drawn inside it. */
-  .slab:focus-visible {
+  /* The slab is pale in both themes, so the ring on it is always coal. */
+  .slab :focus-visible {
     outline-color: rgb(var(--coal));
-    outline-offset: -9px;
-  }
-
-  .slab.on-deep:focus-visible {
-    outline-color: rgb(var(--pale));
   }
 }
 
@@ -140,8 +135,10 @@
     animation-delay: calc(var(--i) * 45ms);
   }
 
-  .row:hover > dt {
-    translate: 10px 0;
+  @media (hover: hover) {
+    .row:hover > dt {
+      translate: 10px 0;
+    }
   }
 
   /* The stickers are slapped on once the slab is down. */
@@ -260,6 +257,19 @@
 
 .handle-word[data-active] .handle-part:not([data-on]) .handle-letters {
   opacity: 0.2;
+}
+
+/* Each part is a button, so it can be reached and chosen from the keyboard.
+   It looks like the type it holds. */
+.handle-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: pointer;
 }
 
 /* A bar under the part that is on. */
@@ -390,12 +400,34 @@
 
 /* Contact: "Email me.", with a bar that grows under it when it is pointed at,
    and the profile blocks, which turn pale. */
-/* The end of the contact question, which types itself (ContactAsk.tsx). Two
-   lines of room are kept, so the page does not jump as the words change. */
+/* The end of the contact question, which types itself (ContactAsk.tsx).
+   Every possible ending is laid in the same place, unseen, and the one being
+   typed is laid over them: the line is always as tall as the longest ending
+   needs at this width, so the page does not jump as the words change. The
+   words are drawn from an attribute (see .hero-letter::before for why). */
 .ask-line {
-  min-height: 2.1em;
+  display: grid;
   font-size: clamp(30px, 5.6vw, 84px);
   line-height: 1.02;
+}
+
+.ask-line > * {
+  grid-area: 1 / 1;
+}
+
+.ask-size {
+  visibility: hidden;
+}
+
+/* Room for the cursor at the end of each unseen ending. */
+.ask-size::after {
+  content: '';
+  display: inline-block;
+  width: 0.17em;
+}
+
+.ask-text::before {
+  content: attr(data-text);
 }
 
 /* The typing cursor: a block the height of the capitals. */
@@ -441,7 +473,6 @@
   transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.contact-cta:hover .contact-bar,
 .contact-cta:focus-visible .contact-bar {
   scale: 1 1;
 }
@@ -457,15 +488,34 @@
   transition: color 0.25s;
 }
 
-.contact-link:hover,
 .contact-link:focus-visible {
   background: rgb(var(--pale));
   color: rgb(var(--coal));
 }
 
-.contact-link:hover .contact-link-where,
 .contact-link:focus-visible .contact-link-where {
   color: rgb(var(--coal));
+}
+
+/* What answers a pointer is kept to devices that have one: on a touch screen
+   a "hover" would stay on the last thing tapped. */
+@media (hover: hover) {
+  .contact-cta:hover .contact-bar {
+    scale: 1 1;
+  }
+
+  .contact-link:hover {
+    background: rgb(var(--pale));
+    color: rgb(var(--coal));
+  }
+
+  .contact-link:hover .contact-link-where {
+    color: rgb(var(--coal));
+  }
+
+  .band-outline:hover {
+    color: rgb(var(--ink));
+  }
 }
 
 /* The 3 in the wordmark (Mark.tsx), and the ع that takes its place. The ع is
@@ -542,14 +592,15 @@
 }
 
 /* The lens that follows the pointer (Lens.tsx): a circle that shows whatever
-   is under it in negative. */
+   is under it in negative. This is its size over a link or a button, its
+   largest; at rest Lens.tsx scales it down. */
 .lens {
   position: fixed;
   left: 0;
   top: 0;
   z-index: 60;
-  width: 34px;
-  height: 34px;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
   background: #fff;
   mix-blend-mode: difference;
@@ -574,7 +625,9 @@
   text-transform: uppercase;
   white-space: nowrap;
   cursor: grab;
-  touch-action: none;
+  /* A thumb that starts on a sticker can still scroll the page up and down;
+     dragging sideways picks the sticker up. */
+  touch-action: pan-y;
   user-select: none;
   box-shadow: 0 10px 26px rgb(0 0 0 / 0.22);
 }
@@ -607,7 +660,6 @@
 .band-track {
   display: block;
   width: max-content;
-  will-change: transform;
 }
 
 .band-word {
@@ -637,10 +689,6 @@
     calc(var(--d) * -1) var(--d) 0 var(--line),
     var(--d) calc(var(--d) * -1) 0 var(--line),
     calc(var(--d) * -1) calc(var(--d) * -1) 0 var(--line);
-}
-
-.band-outline:hover {
-  color: rgb(var(--ink));
 }
 
 .band-mark {
@@ -689,10 +737,23 @@
   margin-top: -0.06em;
 }
 
+/* The letters are drawn from an attribute, not written in the page: the
+   words are in the page once, in the hidden copy beside them, so a search
+   engine does not read them twice. */
+.hero-letter::before,
+.roll-c::before {
+  content: attr(data-c);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .hero-letters:hover .hero-letter,
   a:focus-visible .hero-letters .hero-letter {
     translate: 0 -0.96em;
+  }
+
+  @media (hover: hover) {
+    .hero-letters:hover .hero-letter {
+      translate: 0 -0.96em;
+    }
   }
 }
 
@@ -704,6 +765,8 @@
   height: 1.3em;
   line-height: 1.3;
   vertical-align: bottom;
+  /* Never onto a second line: it would be hidden. */
+  white-space: nowrap;
 }
 
 .roll-c {
@@ -713,9 +776,47 @@
   transition-delay: calc(var(--i) * 10ms);
 }
 
-:is(a, button):hover .roll-c,
-:is(a, button):focus-visible .roll-c {
-  translate: 0 -1.3em;
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button):focus-visible .roll-c {
+    translate: 0 -1.3em;
+  }
+
+  @media (hover: hover) {
+    :is(a, button):hover .roll-c {
+      translate: 0 -1.3em;
+    }
+  }
+}
+
+/* For visitors who asked for less motion, the things above that change on
+   their own or under the pointer change at once, without sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .roll-c,
+  .hero-letter,
+  .contact-bar,
+  .handle-letters::after,
+  .handle-note,
+  .work-rail,
+  .work-rail > article {
+    transition: none;
+  }
+}
+
+/* Windows contrast themes drop text shadows, and the copy of each rolling
+   letter is a shadow, so there the letters stay where they are. Marks drawn
+   with a background colour are given the theme's text colour. */
+@media (forced-colors: active) {
+  .roll-c,
+  .hero-letter {
+    translate: none !important;
+    transition: none;
+  }
+
+  .work-seg::before,
+  .contact-bar,
+  .ask-caret {
+    background: CanvasText;
+  }
 }
 
 /* A sticker that lands larger than it rests, or one dragged past the edge,
@@ -848,6 +949,10 @@ main {
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 24px;
     scrollbar-width: none;
+  }
+
+  .work-rail::-webkit-scrollbar {
+    display: none;
   }
 
   /* The bars above already draw the line a project opens with. */

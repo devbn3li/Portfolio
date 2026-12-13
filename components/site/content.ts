@@ -15,6 +15,11 @@
 
 export const SITE_URL = 'https://devbn3li.app';
 
+// The page's description, for search results and the structured data. Under
+// 160 characters, so search results show it whole.
+export const DESCRIPTION =
+  'Mohamed Ali (devbn3li) is a full-stack software engineer in Cairo, Egypt. He builds web and mobile apps with React, Next.js, React Native and Node.js.';
+
 export const IDENTITY = {
   name: 'Mohamed Ali',
   nameArabic: 'محمد علي',

@@ -1,40 +1,68 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# devbn3li.app
 
-## Getting Started
+The source of [devbn3li.app](https://devbn3li.app), the portfolio of Mohamed Ali (devbn3li), a full-stack software engineer in Cairo.
 
-First, run the development server:
+It is one page: the hero, skills in three layers (interface, API, pipeline), what he built and runs, experience, about and contact.
+
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router) with React 19 and TypeScript
+- [Tailwind CSS](https://tailwindcss.com) 3, with the palette replaced by the colour roles in `brand/colors.json`
+- Mona Sans through `next/font`, with the wide cut for display type
+- Deployed to [Cloudflare Workers](https://workers.cloudflare.com) with [OpenNext](https://opennext.js.org/cloudflare)
+
+The page is prerendered at build time. The motion is CSS, tied to the scroll where the browser supports it, plus a few small client components. The animations are switched off for visitors who ask for reduced motion.
+
+## Run it
+
+You need Node.js 22.18 or newer and [pnpm](https://pnpm.io).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Runs the site locally with Next.js |
+| `pnpm lint` | Checks the code with ESLint |
+| `pnpm build` | Builds the Worker into `.open-next/` |
+| `pnpm preview` | Builds, then serves the Worker locally with Wrangler |
+| `pnpm run deploy` | Builds, then deploys to Cloudflare |
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+Use `pnpm run deploy`, not `pnpm deploy`: the short form is a command of pnpm's own.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Path | What is in it |
+| --- | --- |
+| `app/` | The layout, the page, the 404 page, and the metadata files (icons, manifest, sitemap, robots, link-preview image) |
+| `components/site/` | One component per section, and the small interactive pieces |
+| `components/site/content.ts` | Every word of factual content on the page |
+| `lib/brand.ts` | Turns `brand/colors.json` into the CSS variables that Tailwind reads |
+| `lib/structured-data.ts` | The schema.org JSON-LD, built from `content.ts` |
+| `brand/` | The colours, the mark and the source photos |
+| `scripts/` | Generators for the icons and the link-preview image |
+| `public/llms.txt` | A plain-text summary of the page for AI crawlers |
+| `public/_headers` | Cache headers for the files Cloudflare serves directly |
 
-## Learn More
+## Changing things
 
-To learn more about Next.js, take a look at the following resources:
+**Text.** Edit `components/site/content.ts`. The page, the metadata and the structured data all read from it. `public/llms.txt` is written by hand, so update it to match.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Colours.** Edit `brand/colors.json`. Components use role names only (`bg-paper`, `text-ink`, `bg-deep`), so no hex value appears in a component. `paper`, `ink`, `muted` and `link` have a light and a dark value; the other roles are the same in both themes. Then regenerate the icons and the link-preview image, which have the colours baked in.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+**Icons and the link-preview image.** Both are files in the repository, drawn by scripts:
 
-## Deploy on Vercel
+```bash
+node scripts/generate-icons.mjs   # favicon, app icons, the marks in brand/
+node scripts/generate-og.mjs      # app/opengraph-image.jpg
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Run the first after changing a colour or the mark, and the second after changing the name, the role line, the hero sentence, the photo or a colour. The second one fetches the typeface from Google Fonts, so it needs a network connection.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Notes for contributors and coding agents
+
+Next.js 16 differs from earlier versions in ways that matter. Read `AGENTS.md` before changing framework code.

@@ -1,9 +1,8 @@
-import '../public/styles/globals.css';
+import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Mona_Sans } from 'next/font/google';
 import { brandCss, themes } from '@/lib/brand';
-import { structuredData } from '@/lib/structured-data';
-import { IDENTITY, SITE_URL } from '@/components/site/content';
+import { DESCRIPTION, IDENTITY, SITE_URL } from '@/components/site/content';
 
 // One family for the whole site. The width axis is loaded too: display type
 // is the wide cut (see .display in globals.css), copy is the normal width.
@@ -21,9 +20,6 @@ const THEME_SCRIPT =
 // The title leads with the name and the handle (the two things people search
 // for), then the role and the city. Kept to 60 characters so it is not cut.
 const TITLE = 'Mohamed Ali (devbn3li) | Full-Stack Software Engineer, Cairo';
-// Under 160 characters, so search results show it whole.
-const DESCRIPTION =
-  'Mohamed Ali (devbn3li) is a full-stack software engineer in Cairo, Egypt. He builds web and mobile apps with React, Next.js, React Native and Node.js.';
 // For link previews, where the image already carries the name.
 const SHORT_DESCRIPTION =
   'Full-stack software engineer in Cairo, Egypt. I build the interface, the API behind it and the pipeline that ships it.';
@@ -88,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* The site has its own light and dark themes: ask the Dark Reader
             extension not to recolour it. */}
@@ -97,10 +93,6 @@ export default function RootLayout({
         <style dangerouslySetInnerHTML={{ __html: brandCss() }} />
         {/* Re-apply a theme picked with the header switch, before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: structuredData(DESCRIPTION) }}
-        />
       </head>
       {/* Browser extensions add their own attributes to <body> before React
           loads (ColorZilla's cz-shortcut-listen, for one). Ignore those; this

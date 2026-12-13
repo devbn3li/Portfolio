@@ -23,7 +23,9 @@ export default function Contact() {
             <span aria-hidden className="h-[10px] w-[10px] bg-mid" />
             {IDENTITY.availability}
           </p>
-          <p className="m-0">
+          {/* For the eye only: the About section already says the time in
+              Cairo in words a screen reader can use. */}
+          <p aria-hidden className="m-0">
             Cairo <LiveTime timeZone={IDENTITY.timeZone} />
           </p>
         </div>
@@ -35,7 +37,10 @@ export default function Contact() {
             href={`mailto:${CONTACT.email}`}
             className="max-w-full break-words text-[clamp(18px,2.4vw,32px)] font-semibold text-chalk underline decoration-haze decoration-2 underline-offset-[6px] hover:decoration-pale"
           >
-            {CONTACT.email}
+            {/* On a narrow screen the address may break before the @, not
+                in the middle of a word. */}
+            {CONTACT.email.split('@')[0]}
+            <wbr />@{CONTACT.email.split('@')[1]}
           </a>
           <CopyEmail className="inline-flex h-12 items-center border-2 border-pale px-6 font-semibold text-pale hover:bg-pale hover:text-coal" />
         </div>

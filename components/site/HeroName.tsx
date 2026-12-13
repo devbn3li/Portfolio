@@ -5,9 +5,10 @@ import type { CSSProperties } from 'react';
 // at it rolls, each letter leaving through the top while a copy of it comes
 // up from below. Both are CSS (see .hero-letter in globals.css).
 //
-// The letters are decoration for the eye only: the text itself is one piece
-// of hidden text beside them, which is what screen readers and search engines
-// read. With reduced motion nothing moves and the line just sits there.
+// The letters are decoration for the eye only, drawn by CSS from data-c. The
+// text itself is in the page once, as the hidden copy beside them: that is
+// what screen readers and search engines read. With reduced motion nothing
+// moves and the line just sits there.
 export default function HeroName({
   name,
   className = 'hero-name hero-letters display relative block',
@@ -20,9 +21,12 @@ export default function HeroName({
       <span className="sr-only">{name}</span>
       <span aria-hidden className="hero-latin">
         {[...name].map((char, i) => (
-          <span key={i} className="hero-letter" style={{ '--i': i } as CSSProperties}>
-            {char === ' ' ? ' ' : char}
-          </span>
+          <span
+            key={i}
+            className="hero-letter"
+            data-c={char === ' ' ? '\u00a0' : char}
+            style={{ '--i': i } as CSSProperties}
+          />
         ))}
       </span>
     </span>

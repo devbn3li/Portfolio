@@ -18,10 +18,10 @@ const ROLES = [
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
+  // hover: styles only where there is a pointer that can hover. On a touch
+  // screen they would stay on the last thing tapped.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     // Replaces (not extends) the default palette so only the roles exist.
     colors: {
@@ -39,11 +39,6 @@ module.exports = {
       normal: '400',
       semibold: '600',
       extrabold: '800',
-    },
-    extend: {
-      maxWidth: {
-        wrap: '1320px',
-      },
     },
   },
   plugins: [],

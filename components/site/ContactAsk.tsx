@@ -16,8 +16,11 @@ type Ask = {
 // pointer rests on it. "Email me." underneath opens an email whose subject is
 // the answer showing at that moment.
 //
-// Screen readers get the whole question once, as plain text. With reduced
-// motion nothing is typed: the first answer simply stands there.
+// The whole question is in the page once, as plain hidden text: that is what
+// screen readers and search engines read. What the eye sees is drawn by CSS
+// from data-text (see .ask-text in globals.css). The typing rests while the
+// section is off screen or the tab is hidden. With reduced motion nothing is
+// typed: the first answer simply stands there.
 export default function ContactAsk({ ask, email }: { ask: Ask; email: string }) {
   const [index, setIndex] = useState(0);
   const line = useRef<HTMLSpanElement>(null);
@@ -31,16 +34,22 @@ export default function ContactAsk({ ask, email }: { ask: Ask; email: string }) 
     let shown = ask.options[0].text.length;
     let typing = false;
     let timer = 0;
+    let seen = false;
+
+    const watcher = new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting;
+    });
+    watcher.observe(el);
 
     const step = () => {
-      if (paused.current) {
+      if (paused.current || !seen || document.hidden) {
         timer = window.setTimeout(step, 200);
         return;
       }
       const full = ask.options[which].text;
       if (typing) {
         shown += 1;
-        el.textContent = full.slice(0, shown);
+        el.dataset.text = full.slice(0, shown);
         if (shown >= full.length) {
           typing = false;
           timer = window.setTimeout(step, 2200);
@@ -50,7 +59,7 @@ export default function ContactAsk({ ask, email }: { ask: Ask; email: string }) 
         return;
       }
       shown -= 1;
-      el.textContent = full.slice(0, Math.max(0, shown));
+      el.dataset.text = full.slice(0, Math.max(0, shown));
       if (shown <= 0) {
         which = (which + 1) % ask.options.length;
         setIndex(which);
@@ -62,7 +71,10 @@ export default function ContactAsk({ ask, email }: { ask: Ask; email: string }) 
     };
 
     timer = window.setTimeout(step, 2200);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      watcher.disconnect();
+    };
   }, [ask.options]);
 
   const all = ask.options.map((option) => option.text.replace(/\?$/, ''));
@@ -75,10 +87,9 @@ export default function ContactAsk({ ask, email }: { ask: Ask; email: string }) 
         </span>
         <span
           aria-hidden
-          className="block text-[clamp(20px,2.2vw,30px)] font-extrabold leading-[1.2] tracking-[-0.015em] text-haze"
-        >
-          {ask.lead}
-        </span>
+          className="ask-text block text-[clamp(20px,2.2vw,30px)] font-extrabold leading-[1.2] tracking-[-0.015em] text-haze"
+          data-text={ask.lead}
+        />
         <span
           aria-hidden
           className="ask-line display mt-2 block"
@@ -89,8 +100,14 @@ export default function ContactAsk({ ask, email }: { ask: Ask; email: string }) 
             paused.current = false;
           }}
         >
-          <span ref={line}>{ask.options[0].text}</span>
-          <span className="ask-caret" />
+          {/* Every ending, unseen, to hold the room the longest one needs. */}
+          {ask.options.map((option) => (
+            <span key={option.text} className="ask-size ask-text" data-text={option.text} />
+          ))}
+          <span>
+            <span ref={line} className="ask-text" data-text={ask.options[0].text} />
+            <span className="ask-caret" />
+          </span>
         </span>
       </h2>
 

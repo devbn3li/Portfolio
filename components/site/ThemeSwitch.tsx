@@ -27,7 +27,7 @@ export default function ThemeSwitch() {
       onClick={flip}
       aria-label="Switch between light and dark"
       title="Switch between light and dark"
-      className="inline-flex h-10 w-10 items-center justify-center border-2 border-ink text-ink hover:bg-ink hover:text-paper"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink text-ink hover:bg-ink hover:text-paper"
     >
       {/* A square, half filled. It turns over when the theme changes. */}
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden className="theme-icon">

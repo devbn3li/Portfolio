@@ -1,5 +1,8 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
+// Imported, not addressed by its path: the build then gives the file a hashed
+// address, which browsers and the network may keep for good.
+import portrait from '@/public/images/me/portrait.webp';
 import HeroName from './HeroName';
 import LiveTime from './LiveTime';
 import Roll from './Roll';
@@ -68,12 +71,11 @@ export default function Hero() {
               {/* data-lens-off: the pointer's lens does not show a negative of the photo. */}
               <Tilt lensOff>
                 <Image
-                  src={PHOTO.src}
+                  src={portrait}
                   alt={PHOTO.alt}
-                  width={720}
-                  height={900}
                   loading="eager"
-                  sizes="(min-width: 768px) 400px, 100vw"
+                  fetchPriority="high"
+                  sizes="(min-width: 768px) 400px, calc(100vw - 48px)"
                   className="block h-auto w-full"
                 />
               </Tilt>
