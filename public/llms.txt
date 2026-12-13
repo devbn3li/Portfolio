@@ -1,14 +1,21 @@
 # Mohamed Ali (devbn3li)
 
-> Frontend-first software engineer based in Cairo, Egypt, working remotely with teams in London, Jordan and the US. Known online as devbn3li. Ships the whole product: UI, API and pipeline.
+> Full-stack software engineer based in Cairo, Egypt, working remotely with teams in London, Jordan and the US. Known online as devbn3li. Builds the interface, the API behind it and the pipeline that ships it.
 
 Headline result: at SustainGRC he led the refactor of a 25+ system React portal and cut its initial load from over a minute to a few seconds.
 
-Mohamed is open for opportunities (frontend or full-stack roles and projects). The best way to reach him is email: muhammed.ali.hissein@gmail.com
+Mohamed is open for opportunities (full-stack roles and projects). The best way to reach him is email: muhammed.ali.hissein@gmail.com
 
 ## Site
 
-- [Homepage](https://devbn3li.app/): experience, expertise, about and contact on one page
+- [Homepage](https://devbn3li.app/): skills by layer (interface, API, pipeline), what he built and runs, experience, about and contact on one page
+
+## What he built and what he runs
+
+- Cancerify (https://www.cancerify.com), a platform for finding top cancer doctors, with a community around it. Mohamed built the frontend, the backend and the servers. Three parts: the website (Next.js, Directus, TanStack Query, Tailwind CSS, Vercel); the ad system (Next.js, Stripe, Anthropic API, Resend, cron jobs); and the community (Next.js, Directus, WebSockets, Zustand).
+- A doctor-booking site for a client, handed over before launch. Mohamed built it from scratch: the frontend (Next.js), the backend (Express, MongoDB) and the AWS setup, with HIPAA compliance in mind. Payments run on Stripe Connect: each doctor connects their own account, users pay the doctor they book, and the platform takes a percentage. It included integration work with athenahealth and eClinicalWorks, and Mailtrap for email.
+- TrailUp, a trip-booking product of his own, built and not released yet: the mobile app (React Native, Expo), the API (Node.js, Express, MongoDB) and the scheduled jobs that expire unpaid bookings and send trip reminders.
+- Around 30 live websites for the clients of Followback (https://followback.com), a design firm: mostly WordPress and some Next.js. He looks after all of them: he moved them from four servers onto one to cut the hosting cost, and makes changes on request (most of the sites rarely change). They include two gallery sites built frontend and backend (Next.js, Express, MongoDB) for MAXIM Hair Restoration and Aristocrat Plastic Surgery, hosted on DigitalOcean with Cloudflare on every site, and a WordPress redesign for Baker Health.
 
 ## Experience
 
@@ -16,18 +23,12 @@ Mohamed is open for opportunities (frontend or full-stack roles and projects). T
 - Frontend Engineer, Actus Go (Remote, Jordan), 08/2024 to 03/2025: built a super app in React Native and Expo, and its website in Next.js.
 - Intern Frontend Developer, SustainGRC (Remote, London), 01/2024 to 06/2024: designed and developed the company's official website from scratch.
 
-## Expertise
+## Skills, by layer
 
-- Large React codebases: untangling a multi-system portal into a clear, modern Next.js architecture
-- Performance: a 60+ second initial load brought down to a few seconds
-- Consistent UI at scale: one consistent UI across all systems
-- Web and mobile: React Native and Expo, plus Next.js
-- Backend and APIs: Node, Express and MongoDB, with Stripe for payments, including an ad system
-- Automation and delivery: unit and integration tests, Docker, EAS builds, scheduled cron jobs, email and push notifications, and Sentry monitoring
-
-## Stack
-
-React, Next.js, TypeScript, Tailwind CSS, Redux, React Native, Expo, Node.js, Express, MongoDB, Stripe, WebSockets, Docker, Azure, CI/CD
+- Interface: web apps (React, Next.js, TypeScript, JavaScript); mobile apps (React Native, Expo, Expo Router, NativeWind); WordPress (around 30 live websites looked after, with changes on request); styling and components (Tailwind CSS, Radix UI, shadcn/ui); state and data (Redux, Zustand, TanStack Query); design systems; performance; large codebases
+- API: REST APIs (Node.js, Express); databases (MongoDB, Mongoose); sign-in (JWT sessions, hashed passwords, passkeys); payments (Stripe, and marketplace payments with Stripe Connect); real time (WebSockets); email and push (Resend, Mailtrap, Expo push notifications); healthcare integrations (athenahealth, eClinicalWorks); content backends (Directus); AI features (Anthropic and OpenAI APIs); input validation, rate limiting and security headers; whole products built end to end, including Cancerify's ad system
+- Pipeline: unit and integration tests (Jest, Supertest, Vitest); Docker images and EAS mobile builds; deploys (Azure, Vercel, Cloudflare Workers, CI/CD); servers (AWS, DigitalOcean, Cloudflare); migrations (around 30 websites moved from four servers onto one to cut the hosting cost); monitoring (Sentry); scheduled cron jobs; Git, GitHub, Linux
+- Languages: JavaScript, TypeScript, Python, C
 
 ## Profiles
 

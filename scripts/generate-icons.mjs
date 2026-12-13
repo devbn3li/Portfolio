@@ -1,5 +1,5 @@
-// Regenerates the brand mark files and every site icon from the default
-// palette in brand/palettes.json. Run after changing that palette:
+// Regenerates the brand mark files and every site icon from the colours in
+// brand/colors.json. Run after changing a colour or the mark:
 //   node scripts/generate-icons.mjs
 // Uses sharp, which is already installed as part of Next.js (no extra dependency).
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -8,20 +8,21 @@ import sharp from 'sharp';
 const root = new URL('..', import.meta.url);
 const at = (p) => new URL(p, root);
 
-const { default: paletteName, palettes } = JSON.parse(
-  await readFile(at('brand/palettes.json'), 'utf8')
-);
-const palette = palettes[paletteName];
+const { fixed: colors } = JSON.parse(await readFile(at('brand/colors.json'), 'utf8'));
 
-// The mark: an M with a short crossbar. Same paths as components/redesign/Logo.tsx.
-const mark = (stroke, bar) =>
-  `<path d="M34 114 V50 L64 94 L94 50 L124 114" fill="none" stroke="${stroke}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>` +
-  `<path d="M84 92 H106" fill="none" stroke="${bar}" stroke-width="13" stroke-linecap="round"/>`;
+// The icon's mark: M and A as one zigzag, two peaks with a bar across the
+// second, cut flat at the top and bottom. Drawn on a 160 by 160 field.
+const mark = (stroke) =>
+  `<clipPath id="cut"><rect x="14" y="38" width="132" height="84"/></clipPath>` +
+  `<g clip-path="url(#cut)" fill="none" stroke="${stroke}" stroke-miterlimit="10">` +
+  `<polyline points="10.8,150 52,44 80,116 108,44 149.2,150" stroke-width="22"/>` +
+  `<line x1="88" y1="98" x2="128" y2="98" stroke-width="16"/></g>`;
 const svgFile = (inner) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">${inner}</svg>\n`;
 
+// The app icon: the mark in chalk on a square coal field.
 const iconSvg = svgFile(
-  `<rect width="160" height="160" rx="36" fill="${palette.page}"/>${mark(palette.brand, palette.accent)}`
+  `<rect width="160" height="160" fill="${colors.coal}"/>${mark(colors.chalk)}`
 );
 const svg = Buffer.from(iconSvg);
 
@@ -37,7 +38,7 @@ const png = (size) =>
 const fullBleed = async (size, scale = 1) => {
   const inner = Math.round(size * scale);
   return sharp({
-    create: { width: size, height: size, channels: 4, background: palette.page },
+    create: { width: size, height: size, channels: 4, background: colors.coal },
   })
     .composite([{ input: await png(inner), gravity: 'centre' }])
     .png()
@@ -65,11 +66,10 @@ const ico = async (sizes) => {
   return Buffer.concat([header, ...entries, ...images]);
 };
 
-// Brand files: the app icon, and the bare mark for dark and for light
-// backgrounds (on light, the mark is drawn in the page ink with a brand bar).
+// Brand files: the app icon, and the bare mark for dark and for light grounds.
 await writeFile(at('brand/icon.svg'), iconSvg);
-await writeFile(at('brand/mark-on-dark.svg'), svgFile(mark(palette.brand, palette.accent)));
-await writeFile(at('brand/mark-on-light.svg'), svgFile(mark(palette.page, palette.brand)));
+await writeFile(at('brand/mark-on-dark.svg'), svgFile(mark(colors.chalk)));
+await writeFile(at('brand/mark-on-light.svg'), svgFile(mark(colors.coal)));
 
 await mkdir(at('public/icons/'), { recursive: true });
 await writeFile(at('app/icon.svg'), iconSvg);
@@ -79,4 +79,4 @@ await writeFile(at('public/icons/icon-192.png'), await png(192));
 await writeFile(at('public/icons/icon-512.png'), await png(512));
 await writeFile(at('public/icons/icon-maskable-512.png'), await fullBleed(512, 0.8));
 
-console.log(`Brand marks and icons generated from the "${paletteName}" palette.`);
+console.log('Brand marks and icons generated from brand/colors.json.');

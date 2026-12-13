@@ -1,24 +1,19 @@
-// Colours are semantic roles backed by CSS variables. The values live in
-// brand/palettes.json and are written into <head> by app/layout.tsx (see
+// Colours are roles backed by CSS variables. The values live in
+// brand/colors.json and are written into <head> by app/layout.tsx (see
 // lib/brand.ts), so no hex value appears in a component or in this file.
-//
-// Usage rules:
-// - bg-page is the page, bg-surface the second background. (The role is
-//   "page", not "base": text-base is already a Tailwind font size.)
-// - text-heading for headings, text-body for copy, text-muted for labels.
-// - brand is for brand moments: primary buttons (with text-onbrand), the logo,
-//   key graphics, small labels. accent is the second, rarer highlight.
-// - Borders and neutral fills use body at low alpha (border-body/10).
 const ROLES = [
-  'page',
-  'surface',
-  'heading',
-  'body',
+  // fixed
+  'pale',
+  'mid',
+  'deep',
+  'haze',
+  'chalk',
+  'coal',
+  // themed (light and dark)
+  'paper',
+  'ink',
   'muted',
-  'brand',
-  'onbrand',
-  'accent',
-  'success',
+  'link',
 ];
 
 /** @type {import('tailwindcss').Config} */
@@ -37,18 +32,17 @@ module.exports = {
       ),
     },
     fontFamily: {
-      sans: ['var(--font-alexandria)', 'system-ui', 'sans-serif'],
-      // System stack, nothing downloaded. Literal code only.
-      mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+      sans: ['var(--font-mona)', 'system-ui', 'sans-serif'],
     },
-    // Two weights only.
+    // Three weights: copy, emphasis, display.
     fontWeight: {
       normal: '400',
+      semibold: '600',
       extrabold: '800',
     },
     extend: {
-      transitionTimingFunction: {
-        reveal: 'cubic-bezier(.22, 1, .36, 1)',
+      maxWidth: {
+        wrap: '1320px',
       },
     },
   },

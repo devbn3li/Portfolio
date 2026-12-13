@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import GlobalChrome from '../components/redesign/GlobalChrome';
-import Nav from '../components/redesign/Nav';
-import Hero from '../components/redesign/Hero';
-import Experience from '../components/redesign/Experience';
-import Expertise from '../components/redesign/Expertise';
-import About from '../components/redesign/About';
-import Contact from '../components/redesign/Contact';
-import Footer from '../components/redesign/Footer';
+import Header from '@/components/site/Header';
+import Band from '@/components/site/Band';
+import Hero from '@/components/site/Hero';
+import Lens from '@/components/site/Lens';
+import Skills from '@/components/site/Skills';
+import Work from '@/components/site/Work';
+import Experience from '@/components/site/Experience';
+import About from '@/components/site/About';
+import Contact, { Footer } from '@/components/site/Contact';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -14,17 +15,19 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-page text-[17px] leading-[1.6] text-body">
-      <GlobalChrome />
-      <Nav />
+    <>
+      <Lens />
+      <Header />
       <main>
         <Hero />
+        <Band />
+        <Skills />
+        <Work />
         <Experience />
-        <Expertise />
         <About />
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

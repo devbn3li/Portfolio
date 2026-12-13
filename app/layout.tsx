@@ -1,24 +1,32 @@
 import '../public/styles/globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Alexandria } from 'next/font/google';
-import { palette, paletteCss } from '@/lib/brand';
+import { Mona_Sans } from 'next/font/google';
+import { brandCss, themes } from '@/lib/brand';
+import { structuredData } from '@/lib/structured-data';
+import { IDENTITY, SITE_URL } from '@/components/site/content';
 
-// One family for the whole site, Latin and Arabic. Two weights only.
-// `subsets` only controls preloading: the Arabic files are still declared and
-// load on demand if Arabic text is ever added.
-const alexandria = Alexandria({
-  variable: '--font-alexandria',
+// One family for the whole site. The width axis is loaded too: display type
+// is the wide cut (see .display in globals.css), copy is the normal width.
+const mona = Mona_Sans({
+  variable: '--font-mona',
   subsets: ['latin'],
-  weight: ['400', '800'],
+  axes: ['wdth'],
   display: 'swap',
 });
 
-const SITE_URL = 'https://devbn3li.app';
-const TITLE = 'Mohamed Ali (devbn3li) | Frontend Engineer';
+// Keep the key in step with THEME_KEY in components/site/ThemeSwitch.tsx.
+const THEME_SCRIPT =
+  "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}";
+
+// The title leads with the name and the handle (the two things people search
+// for), then the role and the city. Kept to 60 characters so it is not cut.
+const TITLE = 'Mohamed Ali (devbn3li) | Full-Stack Software Engineer, Cairo';
+// Under 160 characters, so search results show it whole.
 const DESCRIPTION =
-  'Mohamed Ali, known online as devbn3li, is a frontend engineer in Cairo building fast, accessible web apps with React, Next.js and TypeScript. Led the refactor of a 25+ system portal.';
+  'Mohamed Ali (devbn3li) is a full-stack software engineer in Cairo, Egypt. He builds web and mobile apps with React, Next.js, React Native and Node.js.';
+// For link previews, where the image already carries the name.
 const SHORT_DESCRIPTION =
-  'Mohamed Ali (devbn3li) is a frontend engineer in Cairo building fast, accessible web apps with React, Next.js and TypeScript.';
+  'Full-stack software engineer in Cairo, Egypt. I build the interface, the API behind it and the pipeline that ships it.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -27,10 +35,16 @@ export const metadata: Metadata = {
     template: '%s | Mohamed Ali (devbn3li)',
   },
   description: DESCRIPTION,
-  authors: [{ name: 'Mohamed Ali', url: SITE_URL }],
-  creator: 'Mohamed Ali',
+  applicationName: 'Mohamed Ali (devbn3li)',
+  authors: [{ name: IDENTITY.name, url: SITE_URL }],
+  creator: IDENTITY.name,
+  publisher: IDENTITY.name,
+  category: 'technology',
   openGraph: {
-    type: 'website',
+    type: 'profile',
+    firstName: 'Mohamed',
+    lastName: 'Ali',
+    username: IDENTITY.handle,
     locale: 'en_US',
     url: SITE_URL,
     title: TITLE,
@@ -42,6 +56,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description: SHORT_DESCRIPTION,
+    site: '@devbn3lii',
     creator: '@devbn3lii',
   },
   robots: {
@@ -60,8 +75,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: palette.page,
-  colorScheme: palette.scheme,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: themes.light.paper },
+    { media: '(prefers-color-scheme: dark)', color: themes.dark.paper },
+  ],
+  colorScheme: 'light dark',
 };
 
 export default function RootLayout({
@@ -69,82 +87,25 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const person = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': `${SITE_URL}/#person`,
-    name: 'Mohamed Ali',
-    alternateName: ['devbn3li', 'Mohamed Ali Hussein'],
-    jobTitle: 'Frontend Engineer',
-    url: SITE_URL,
-    email: 'mailto:muhammed.ali.hissein@gmail.com',
-    image: `${SITE_URL}/images/me/me.jpg`,
-    sameAs: [
-      'https://github.com/devbn3li',
-      'https://linkedin.com/in/devbn3li',
-      'https://twitter.com/devbn3lii',
-    ],
-    worksFor: {
-      '@type': 'Organization',
-      name: 'SustainGRC',
-    },
-    alumniOf: {
-      '@type': 'CollegeOrUniversity',
-      name: 'University of the People',
-    },
-    knowsAbout: [
-      'React.js',
-      'Next.js',
-      'TypeScript',
-      'JavaScript',
-      'Tailwind CSS',
-      'React Native',
-      'Redux',
-      'Node.js',
-      'Frontend Development',
-      'Web Performance',
-      'Accessibility',
-    ],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Cairo',
-      addressCountry: 'EG',
-    },
-  };
-
-  const website = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${SITE_URL}/#website`,
-    url: SITE_URL,
-    name: 'Mohamed Ali',
-    alternateName: 'devbn3li',
-    description: SHORT_DESCRIPTION,
-    publisher: { '@id': `${SITE_URL}/#person` },
-    inLanguage: 'en-US',
-  };
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* The site is already dark and its colours are deliberate: ask the
-            Dark Reader extension not to recolour it. */}
+        {/* The site has its own light and dark themes: ask the Dark Reader
+            extension not to recolour it. */}
         <meta name="darkreader-lock" />
-        {/* Colour roles from brand/palettes.json. Outside production every
-            palette is exposed too, for the local design lab at /lab. */}
-        <style
-          dangerouslySetInnerHTML={{
-            __html: paletteCss(process.env.NODE_ENV !== 'production'),
-          }}
-        />
+        {/* Colour roles from brand/colors.json. */}
+        <style dangerouslySetInnerHTML={{ __html: brandCss() }} />
+        {/* Re-apply a theme picked with the header switch, before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify([person, website]) }}
+          dangerouslySetInnerHTML={{ __html: structuredData(DESCRIPTION) }}
         />
       </head>
-      <body
-        className={`${alexandria.variable} min-h-screen bg-page font-sans antialiased`}
-      >
+      {/* Browser extensions add their own attributes to <body> before React
+          loads (ColorZilla's cz-shortcut-listen, for one). Ignore those; this
+          only covers the element's own attributes, not its children. */}
+      <body className={`${mona.variable} font-sans antialiased`} suppressHydrationWarning>
         {children}
       </body>
     </html>

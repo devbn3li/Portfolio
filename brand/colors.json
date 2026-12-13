@@ -1,0 +1,22 @@
+{
+  "fixed": {
+    "pale": "#E6E6E1",
+    "mid": "#B4B4AD",
+    "deep": "#1A1A18",
+    "haze": "#B9B9B2",
+    "chalk": "#F5F5F2",
+    "coal": "#111110"
+  },
+  "light": {
+    "paper": "#F5F5F2",
+    "ink": "#111110",
+    "muted": "#55554F",
+    "link": "#111110"
+  },
+  "dark": {
+    "paper": "#0B0B0A",
+    "ink": "#F5F5F2",
+    "muted": "#AFAFA8",
+    "link": "#F5F5F2"
+  }
+}
