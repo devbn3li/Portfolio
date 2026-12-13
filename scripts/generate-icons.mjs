@@ -10,13 +10,55 @@ const at = (p) => new URL(p, root);
 
 const { fixed: colors } = JSON.parse(await readFile(at('brand/colors.json'), 'utf8'));
 
-// The icon's mark: M and A as one zigzag, two peaks with a bar across the
-// second, cut flat at the top and bottom. Drawn on a 160 by 160 field.
-const mark = (stroke) =>
-  `<clipPath id="cut"><rect x="14" y="38" width="132" height="84"/></clipPath>` +
-  `<g clip-path="url(#cut)" fill="none" stroke="${stroke}" stroke-miterlimit="10">` +
-  `<polyline points="10.8,150 52,44 80,116 108,44 149.2,150" stroke-width="22"/>` +
-  `<line x1="88" y1="98" x2="128" y2="98" stroke-width="16"/></g>`;
+// The icon's mark: "بن علي" (bn Ali, son of Ali: the "bn3li" of the handle) in
+// square Kufic, the script built from straight strokes on a grid. Read right
+// to left, the first word on top:
+//   بن   the ب is the tooth at the right with its dot below; the ن is the deep
+//        bowl at the left with its dot inside.
+//   علي  the ع is the small hook at the right, open to the right; the ل is the
+//        upright that rises between the two letters above; the ي turns back
+//        under the whole word.
+// One character is one cell. Strokes lie on the even rows and columns and the
+// gaps between them on the odd ones, so a stroke can be made heavier than a
+// gap (STROKE and GAP below).
+const MARK = [
+  'X.........X',
+  'X.........X',
+  'X...XXXXXXX',
+  'X...X......',
+  'X.X.X.X...X',
+  'X...X.X....',
+  'XXXXX.X.XXX',
+  '......X.X..',
+  'XXXXXXXXXXX',
+  'X..........',
+  'XXXXXXXXXXX',
+];
+const STROKE = 1.5;
+const GAP = 1;
+// Space around the mark. With these numbers the field is 16 units across.
+const MARGIN = 1;
+const at0 = (i) => Math.floor(i / 2) * (STROKE + GAP) + (i % 2 ? STROKE : 0);
+const size0 = (i) => (i % 2 ? GAP : STROKE);
+const UNIT = 160 / (at0(MARK.length - 1) + size0(MARK.length - 1) + MARGIN * 2);
+// One rectangle per run of cells in a row, each a hair taller than its row
+// so that no seam shows between a row and the one under it.
+const mark = (fill) =>
+  `<g fill="${fill}">` +
+  MARK.map((row, y) =>
+    [...row.matchAll(/X+/g)]
+      .map((run) => {
+        const last = run.index + run[0].length - 1;
+        const x = (at0(run.index) + MARGIN) * UNIT;
+        const width = (at0(last) + size0(last) - at0(run.index)) * UNIT;
+        return (
+          `<rect x="${x}" y="${(at0(y) + MARGIN) * UNIT}" ` +
+          `width="${width}" height="${size0(y) * UNIT + 0.3}"/>`
+        );
+      })
+      .join('')
+  ).join('') +
+  '</g>';
 const svgFile = (inner) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">${inner}</svg>\n`;
 
